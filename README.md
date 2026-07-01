@@ -15,13 +15,13 @@ Starter project สำหรับเริ่มต้นพัฒนาเว�
 
 | ส่วน | เทคโนโลยี |
 |------|-----------|
-| Backend | Laravel 13, PHP 8.3+ |
+| Backend | Laravel 11, PHP 8.2+ |
 | Frontend | jQuery, Bootstrap 5, DataTables, SweetAlert2 |
 | Database | MySQL / MariaDB |
 
 ## ความต้องการของระบบ
 
-- PHP >= 8.3
+- PHP >= 8.2 (พร้อม extensions: `mbstring`, `openssl`, `pdo`, `tokenizer`, `xml`, `ctype`, `json`, `bcmath`)
 - Composer
 - Node.js >= 18 และ npm
 - MySQL / MariaDB (เช่น XAMPP, Laragon, Docker)
@@ -41,6 +41,16 @@ cd trainee
 composer install
 npm install
 ```
+
+> ใช้ `composer install` เท่านั้น อย่าใช้ `composer update` ตอนติดตั้งครั้งแรก
+
+### แก้ปัญหา `composer install` ไม่ผ่าน
+
+| อาการ | วิธีแก้ |
+|-------|--------|
+| PHP version ไม่ตรง | ตรวจด้วย `php -v` ต้องเป็น **8.2 ขึ้นไป** |
+| missing ext-xxx | เปิด extension ใน `php.ini` (เช่น `mbstring`, `pdo_mysql`) แล้ว restart Apache |
+| lock file ไม่ตรง | รัน `git pull` ให้ได้ `composer.lock` ล่าสุด แล้วรัน `composer install` อีกครั้ง |
 
 ### 3. ตั้งค่า Environment
 
