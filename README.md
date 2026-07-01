@@ -9,7 +9,7 @@ Starter project สำหรับเริ่มต้นพัฒนาเว�
 - แจ้งเตือนด้วย SweetAlert2
 - UI ด้วย Bootstrap 5
 - Validation ฝั่ง Server พร้อมข้อความภาษาไทย
-- รองรับ SQLite (ค่าเริ่มต้น) หรือ MySQL/MariaDB
+- ใช้ฐานข้อมูล MySQL / MariaDB
 
 ## เทคโนโลยีที่ใช้
 
@@ -17,23 +17,22 @@ Starter project สำหรับเริ่มต้นพัฒนาเว�
 |------|-----------|
 | Backend | Laravel 13, PHP 8.3+ |
 | Frontend | jQuery, Bootstrap 5, DataTables, SweetAlert2 |
-| Database | SQLite (default) / MySQL |
+| Database | MySQL / MariaDB |
 
 ## ความต้องการของระบบ
 
 - PHP >= 8.3
 - Composer
 - Node.js >= 18 และ npm
-- SQLite extension (เปิดอยู่ใน PHP โดยปกติ)
-- (ทางเลือก) MySQL/MariaDB หากไม่ใช้ SQLite
+- MySQL / MariaDB (เช่น XAMPP, Laragon, Docker)
 
 ## วิธีติดตั้ง
 
 ### 1. Clone โปรเจกต์
 
 ```bash
-git clone https://github.com/<username>/<repository>.git
-cd <repository>
+git clone https://github.com/NdonDev/trainee.git
+cd trainee
 ```
 
 ### 2. ติดตั้ง Dependencies
@@ -50,26 +49,15 @@ cp .env.example .env
 php artisan key:generate
 ```
 
-### 4. ตั้งค่าฐานข้อมูล
+### 4. ตั้งค่าฐานข้อมูล MySQL
 
-#### ตัวเลือก A: SQLite (แนะนำสำหรับเริ่มต้น)
+สร้าง database ชื่อ `trainee` ใน phpMyAdmin หรือ MySQL:
 
-ค่าใน `.env` จะเป็นแบบนี้อยู่แล้ว:
-
-```env
-DB_CONNECTION=sqlite
+```sql
+CREATE DATABASE trainee CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 ```
 
-สร้างไฟล์ database แล้วรัน migration:
-
-```bash
-touch database/database.sqlite
-php artisan migrate
-```
-
-#### ตัวเลือก B: MySQL (เช่น XAMPP)
-
-แก้ไขไฟล์ `.env`:
+ตรวจสอบค่าในไฟล์ `.env` (ค่าเริ่มต้นใน `.env.example`):
 
 ```env
 DB_CONNECTION=mysql
@@ -80,7 +68,9 @@ DB_USERNAME=root
 DB_PASSWORD=
 ```
 
-สร้าง database ใน phpMyAdmin หรือ MySQL แล้วรัน:
+> ปรับ `DB_USERNAME` และ `DB_PASSWORD` ให้ตรงกับเครื่องของคุณ
+
+รัน migration:
 
 ```bash
 php artisan migrate
@@ -107,6 +97,8 @@ composer run setup
 ```
 
 คำสั่งนี้จะทำ `composer install`, สร้าง `.env`, generate key, migrate, `npm install` และ `npm run build` ให้
+
+> **หมายเหตุ:** ต้องสร้าง database `trainee` ใน MySQL ก่อนรันคำสั่งนี้
 
 ### โหมดพัฒนา (Dev)
 
@@ -143,46 +135,6 @@ resources/views/
 | POST | `/trainee/update` | อัปเดตข้อมูล (JSON) |
 | GET | `/trainee/{id}/show` | ดูรายละเอียด |
 | POST | `/trainee/delete` | ลบข้อมูล (JSON) |
-
-## วิธีอัปโหลดขึ้น GitHub (Public Repository)
-
-### 1. สร้าง Repository บน GitHub
-
-1. เข้า [github.com/new](https://github.com/new)
-2. ตั้งชื่อ repository (เช่น `laravel-ajax-starter`)
-3. เลือก **Public**
-4. **ไม่ต้อง** เลือก "Add a README" (เพราะมีอยู่แล้วในโปรเจกต์)
-5. กด **Create repository**
-
-### 2. Push โค้ดจากเครื่อง
-
-```bash
-cd /path/to/trainee
-
-# เริ่ม git (ถ้ายังไม่มี)
-git init
-
-# ตรวจสอบว่า .env ไม่อยู่ใน staging (มีใน .gitignore แล้ว)
-git status
-
-git add .
-git commit -m "Initial commit: Laravel + AJAX starter project"
-
-git branch -M main
-git remote add origin https://github.com/<username>/<repository>.git
-git push -u origin main
-```
-
-### สิ่งที่ไม่ควร commit
-
-ไฟล์เหล่านี้ถูก ignore ไว้แล้วใน `.gitignore`:
-
-- `.env` (ข้อมูลลับ / config เครื่อง)
-- `vendor/`
-- `node_modules/`
-- `storage/logs/`
-
-> **หมายเหตุ:** อย่า commit ไฟล์ `.env` ขึ้น GitHub โดยเด็ดขาด
 
 ## การใช้งาน AJAX ในโปรเจกต์
 
